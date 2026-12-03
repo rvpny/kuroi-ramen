@@ -2,10 +2,11 @@ import { useState, useEffect } from 'react';
 import { Menu, X, Ticket } from 'lucide-react';
 
 const LINKS = [
-  { label: 'Menu', href: '#menu' },
-  { label: 'Filosofi', href: '#story' },
-  { label: 'Topping', href: '#toppings' },
-  { label: 'Lokasi', href: '#footer' },
+  { id: 'hero', label: 'Beranda' },
+  { id: 'story', label: 'Filosofi' },
+  { id: 'menu', label: 'Menu' },
+  { id: 'toppings', label: 'Topping' },
+  { id: 'store', label: 'Kedai' },
 ];
 
 function KamonCrest({ className = 'w-9 h-9' }) {
@@ -54,16 +55,13 @@ function KamonCrest({ className = 'w-9 h-9' }) {
   );
 }
 
-export default function Navbar({ cartCount, onOpenCart }) {
+export default function Navbar({
+  cartCount,
+  onOpenCart,
+  activeView,
+  onSelectView,
+}) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
 
   useEffect(() => {
     document.body.style.overflow = sidebarOpen ? 'hidden' : '';
@@ -72,18 +70,21 @@ export default function Navbar({ cartCount, onOpenCart }) {
     };
   }, [sidebarOpen]);
 
+  const handleNav = (id) => {
+    onSelectView(id);
+    setSidebarOpen(false);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   return (
     <>
-      <header className="sticky top-0 z-40 px-3 sm:px-6 pt-3 transition-all duration-300">
-        <div
-          className={`mx-auto px-4 sm:px-6 flex items-center justify-between rounded-full transition-all duration-300 ${
-            scrolled
-              ? 'max-w-5xl h-14 bg-[#FBF9F5]/40 backdrop-blur-md border border-[#281E46]/10 opacity-70 hover:opacity-100 hover:bg-[#FBF9F5]/95 hover:border-[#281E46]/20 hover:shadow-lg'
-              : 'max-w-7xl h-16 bg-transparent border border-transparent'
-          }`}
-        >
+      <header className="sticky top-0 z-40 px-3 sm:px-6 pt-3">
+        <div className="mx-auto max-w-7xl px-3 sm:px-4 h-16 flex items-center justify-between bg-transparent">
           {/* Left Kamon Crest + Wordmark */}
-          <a href="#" className="flex items-center gap-2.5 group shrink-0">
+          <button
+            onClick={() => handleNav('hero')}
+            className="flex items-center gap-2.5 group shrink-0 cursor-pointer"
+          >
             <KamonCrest className="w-9 h-9 transition-transform duration-500 group-hover:rotate-45" />
             <span className="font-['Cormorant_Garamond'] text-2xl font-bold italic tracking-tight text-[#281E46]">
               kuroi
@@ -91,19 +92,31 @@ export default function Navbar({ cartCount, onOpenCart }) {
             <span className="px-2 py-0.5 rounded-full bg-[#281E46]/8 text-[#281E46]/70 font-['Shippori_Mincho'] text-[10px] font-bold">
               黒麺
             </span>
-          </a>
+          </button>
 
-          {/* Center Minimalist Nav Links */}
-          <nav className="hidden md:flex items-center gap-9">
-            {LINKS.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                className="text-sm font-medium text-[#281E46]/75 hover:text-[#281E46] transition-colors"
-              >
-                {item.label}
-              </a>
-            ))}
+          {/* 5 Center Nav Links */}
+          <nav className="hidden md:flex items-center gap-8">
+            {LINKS.map((item) => {
+              const isActive = activeView === item.id;
+              return (
+                <button
+                  key={item.id}
+                  onClick={() => handleNav(item.id)}
+                  className={`relative py-1 text-sm font-medium transition-colors cursor-pointer ${
+                    isActive
+                      ? 'text-[#281E46] font-semibold'
+                      : 'text-[#281E46]/65 hover:text-[#281E46]'
+                  }`}
+                >
+                  {item.label}
+                  <span
+                    className={`absolute left-0 right-0 -bottom-0.5 h-0.5 rounded-full bg-[#DFB484] transition-all duration-300 ${
+                      isActive ? 'opacity-100 scale-x-100' : 'opacity-0 scale-x-0'
+                    }`}
+                  />
+                </button>
+              );
+            })}
           </nav>
 
           {/* Right Shokken Pill + Mobile Hamburger */}
@@ -166,16 +179,25 @@ export default function Navbar({ cartCount, onOpenCart }) {
             </div>
 
             <nav className="mt-6 flex flex-col gap-2">
-              {LINKS.map((item) => (
-                <a
-                  key={item.href}
-                  href={item.href}
-                  onClick={() => setSidebarOpen(false)}
-                  className="px-4 py-3 rounded-2xl text-sm font-medium text-[#281E46] hover:bg-[#DFB484]/25 transition-colors"
-                >
-                  {item.label}
-                </a>
-              ))}
+              {LINKS.map((item) => {
+                const isActive = activeView === item.id;
+                return (
+                  <button
+                    key={item.id}
+                    onClick={() => handleNav(item.id)}
+                    className={`w-full text-left px-4 py-3 rounded-2xl text-sm font-medium flex items-center justify-between transition-colors cursor-pointer ${
+                      isActive
+                        ? 'bg-[#281E46] text-[#FBF9F5]'
+                        : 'text-[#281E46] hover:bg-[#DFB484]/25'
+                    }`}
+                  >
+                    <span>{item.label}</span>
+                    {isActive && (
+                      <span className="w-2 h-2 rounded-full bg-[#DFB484]" />
+                    )}
+                  </button>
+                );
+              })}
             </nav>
           </div>
 

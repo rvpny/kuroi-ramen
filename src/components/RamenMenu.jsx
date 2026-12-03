@@ -5,7 +5,6 @@ import {
   MENU_DATA,
   SPICE_LEVELS,
   NOODLE_FIRMNESS,
-  EXTRA_TOPPINGS,
 } from '../data/ramenData';
 
 function formatRp(num) {
@@ -40,7 +39,7 @@ export default function RamenMenu({ onAddItem }) {
   return (
     <section
       id="menu"
-      className="py-16 sm:py-24 px-5 sm:px-8 max-w-7xl mx-auto"
+      className="py-6 sm:py-10 px-5 sm:px-8 max-w-7xl mx-auto w-full"
     >
       {/* Header + Customizer */}
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
@@ -207,52 +206,6 @@ export default function RamenMenu({ onAddItem }) {
             </article>
           );
         })}
-      </div>
-
-      {/* Extra Toppings Rounded Container */}
-      <div
-        id="toppings"
-        className="mt-14 bg-[#281E46] text-[#FBF9F5] rounded-3xl p-6 sm:p-9 shadow-xl"
-      >
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
-          <div>
-            <span className="font-['Shippori_Mincho'] text-xs text-[#DFB484] tracking-[0.2em]">
-              トッピング • Extra Toppings
-            </span>
-            <h3 className="font-['Cormorant_Garamond'] text-2xl sm:text-3xl font-bold mt-1">
-              Tambahan Khas Kedai
-            </h3>
-          </div>
-          <span className="text-xs text-[#FBF9F5]/65">
-            Sentuh untuk menambahkan ke Shokken
-          </span>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
-          {EXTRA_TOPPINGS.map((top) => (
-            <button
-              key={top.id}
-              onClick={() =>
-                onAddItem({
-                  id: `top-${top.id}`,
-                  name: top.name,
-                  jpName: top.jp,
-                  price: top.price,
-                  note: 'Extra Topping',
-                })
-              }
-              className="text-left p-4 rounded-2xl bg-[#342859] hover:bg-[#DFB484] hover:text-[#281E46] transition-colors cursor-pointer group"
-            >
-              <div className="font-['Shippori_Mincho'] text-[11px] text-[#DFB484] group-hover:text-[#281E46]/70">
-                {top.jp}
-              </div>
-              <div className="font-semibold text-sm mt-0.5">{top.name}</div>
-              <div className="text-xs opacity-80 mt-2 font-semibold">
-                + {formatRp(top.price)}
-              </div>
-            </button>
-          ))}
-        </div>
       </div>
     </section>
   );

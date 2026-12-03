@@ -3,10 +3,12 @@ import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import CraftStrip from './components/CraftStrip';
 import RamenMenu from './components/RamenMenu';
+import ToppingsView from './components/ToppingsView';
 import ShokkenDrawer from './components/ShokkenDrawer';
 import Footer from './components/Footer';
 
 export default function App() {
+  const [activeView, setActiveView] = useState('hero');
   const [cart, setCart] = useState([]);
   const [drawerOpen, setDrawerOpen] = useState(false);
 
@@ -35,17 +37,22 @@ export default function App() {
   const totalCount = cart.reduce((sum, i) => sum + i.qty, 0);
 
   return (
-    <div className="min-h-screen bg-[#FBF9F5] text-[#281E46] overflow-x-clip">
+    <div className="min-h-dvh bg-[#FBF9F5] text-[#281E46] flex flex-col overflow-x-clip">
       <Navbar
         cartCount={totalCount}
         onOpenCart={() => setDrawerOpen(true)}
+        activeView={activeView}
+        onSelectView={setActiveView}
       />
-      <main>
-        <Hero />
-        <CraftStrip />
-        <RamenMenu onAddItem={handleAddItem} />
+      <main className="flex-1 flex items-center justify-center py-4">
+        {activeView === 'hero' && <Hero onNavigate={setActiveView} />}
+        {activeView === 'story' && <CraftStrip onNavigate={setActiveView} />}
+        {activeView === 'menu' && <RamenMenu onAddItem={handleAddItem} />}
+        {activeView === 'toppings' && (
+          <ToppingsView onAddItem={handleAddItem} />
+        )}
+        {activeView === 'store' && <Footer />}
       </main>
-      <Footer />
       <ShokkenDrawer
         isOpen={drawerOpen}
         onClose={() => setDrawerOpen(false)}
@@ -53,6 +60,9 @@ export default function App() {
         onUpdateQty={handleUpdateQty}
         onClear={() => setCart([])}
       />
+      <footer className="shrink-0 py-3.5 px-6 text-center text-[11px] text-[#281E46]/55">
+        © 2026 Kuroi Ramen. All rights reserved.
+      </footer>
     </div>
   );
 }

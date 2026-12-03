@@ -1,8 +1,7 @@
-export default function CraftStrip() {
+export default function CraftStrip({ onNavigate }) {
   return (
-    <section id="story" className="pb-16 sm:pb-24 px-5 sm:px-8 max-w-7xl mx-auto">
+    <section className="py-6 sm:py-10 px-5 sm:px-8 max-w-7xl mx-auto w-full">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
-        {/* Left Deep Indigo Editorial Card */}
         <div className="lg:col-span-7 bg-[#281E46] text-[#FBF9F5] rounded-3xl p-6 sm:p-10 shadow-xl">
           <div className="grid grid-cols-1 sm:grid-cols-12 gap-6 items-center">
             <div className="sm:col-span-5">
@@ -11,7 +10,6 @@ export default function CraftStrip() {
                   src="https://images.unsplash.com/photo-1557872943-16a5ac26437e?auto=format&fit=crop&w=800&q=80"
                   alt="Mangkuk Ramen Kaldu Pekat"
                   className="w-full h-full object-cover"
-                  loading="lazy"
                 />
               </div>
             </div>
@@ -27,18 +25,17 @@ export default function CraftStrip() {
                 menghasilkan emulsi kolagen yang gurih alami, dipadukan saus tare
                 fermentasi khas Kyoto.
               </p>
-              <a
-                href="#menu"
-                className="inline-flex items-center justify-center px-6 py-2.5 rounded-full bg-[#DFB484] hover:bg-[#d1a26e] text-[#281E46] text-xs font-bold transition-colors"
+              <button
+                onClick={() => onNavigate('menu')}
+                className="inline-flex items-center justify-center px-6 py-2.5 rounded-full bg-[#DFB484] hover:bg-[#d1a26e] text-[#281E46] text-xs font-bold transition-colors cursor-pointer"
               >
                 Jelajahi Menu
-              </a>
+              </button>
             </div>
           </div>
         </div>
 
-        {/* Right Warm Sand Editorial Card (staggered down on desktop, clean stack on mobile) */}
-        <div className="lg:col-span-5 lg:mt-16 bg-[#DFB484] text-[#281E46] rounded-3xl p-6 sm:p-10 shadow-xl">
+        <div className="lg:col-span-5 lg:mt-14 bg-[#DFB484] text-[#281E46] rounded-3xl p-6 sm:p-10 shadow-xl">
           <div className="grid grid-cols-1 sm:grid-cols-12 gap-6 items-center">
             <div className="sm:col-span-5">
               <div className="aspect-square rounded-2xl overflow-hidden bg-[#c99d6c]">
@@ -46,7 +43,6 @@ export default function CraftStrip() {
                   src="https://images.unsplash.com/photo-1528164344705-47542687000d?auto=format&fit=crop&w=800&q=80"
                   alt="Suasana Kedai Jepang"
                   className="w-full h-full object-cover"
-                  loading="lazy"
                 />
               </div>
             </div>
@@ -61,12 +57,12 @@ export default function CraftStrip() {
                 Duduk di counter bar 14 kursi kami di Little Tokyo Blok M dan
                 nikmati semangkuk ramen hangat langsung dari panci besi.
               </p>
-              <a
-                href="#footer"
-                className="inline-flex items-center justify-center px-6 py-2.5 rounded-full bg-[#281E46] hover:bg-[#3A2D63] text-[#FBF9F5] text-xs font-bold transition-colors"
+              <button
+                onClick={() => onNavigate('store')}
+                className="inline-flex items-center justify-center px-6 py-2.5 rounded-full bg-[#281E46] hover:bg-[#3A2D63] text-[#FBF9F5] text-xs font-bold transition-colors cursor-pointer"
               >
                 Lokasi Kedai
-              </a>
+              </button>
             </div>
           </div>
         </div>
