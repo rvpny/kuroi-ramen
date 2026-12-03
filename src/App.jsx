@@ -45,13 +45,15 @@ export default function App() {
         onSelectView={setActiveView}
       />
       <main className="flex-1 flex items-center justify-center py-4">
-        {activeView === 'hero' && <Hero onNavigate={setActiveView} />}
-        {activeView === 'story' && <CraftStrip onNavigate={setActiveView} />}
-        {activeView === 'menu' && <RamenMenu onAddItem={handleAddItem} />}
-        {activeView === 'toppings' && (
-          <ToppingsView onAddItem={handleAddItem} />
-        )}
-        {activeView === 'store' && <Footer />}
+        <div key={activeView} className="w-full animate-page">
+          {activeView === 'hero' && <Hero onNavigate={setActiveView} />}
+          {activeView === 'story' && <CraftStrip onNavigate={setActiveView} />}
+          {activeView === 'menu' && <RamenMenu onAddItem={handleAddItem} />}
+          {activeView === 'toppings' && (
+            <ToppingsView onAddItem={handleAddItem} />
+          )}
+          {activeView === 'store' && <Footer />}
+        </div>
       </main>
       <ShokkenDrawer
         isOpen={drawerOpen}
