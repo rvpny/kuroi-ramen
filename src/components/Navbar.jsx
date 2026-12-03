@@ -62,6 +62,14 @@ export default function Navbar({
   onSelectView,
 }) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 16);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   useEffect(() => {
     document.body.style.overflow = sidebarOpen ? 'hidden' : '';
@@ -79,7 +87,13 @@ export default function Navbar({
   return (
     <>
       <header className="sticky top-0 z-40 px-3 sm:px-6 pt-3">
-        <div className="mx-auto max-w-7xl px-3 sm:px-4 h-16 flex items-center justify-between bg-transparent">
+        <div
+          className={`mx-auto flex items-center justify-between rounded-full transition-all duration-300 ${
+            scrolled
+              ? 'max-w-5xl px-5 sm:px-6 h-14 bg-[#FBF9F5]/75 backdrop-blur-md border border-[#281E46]/15 shadow-md'
+              : 'max-w-7xl px-3 sm:px-4 h-16 bg-transparent border border-transparent'
+          }`}
+        >
           {/* Left Kamon Crest + Wordmark */}
           <button
             onClick={() => handleNav('hero')}
