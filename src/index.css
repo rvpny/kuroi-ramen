@@ -1,0 +1,16 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-jp: "Shippori Mincho", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html, body {
+    font-family: var(--font-sans);
+    background-color: #FBF9F5;
+    color: #281E46;
+    overflow-x: clip;
+  }
+}
